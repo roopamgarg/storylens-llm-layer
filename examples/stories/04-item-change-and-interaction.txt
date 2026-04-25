@@ -1,0 +1,4 @@
+Dev discovered a sealed chest beneath the library stairs.
+He interacted with the lock mechanism and removed a silver key.
+Later, Dev gave the key to Sana, changing item ownership.
+Sana moved to the observatory and used the key to open the archive room.

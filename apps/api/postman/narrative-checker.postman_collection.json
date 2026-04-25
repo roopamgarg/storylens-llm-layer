@@ -114,7 +114,12 @@
       "name": "Health Check",
       "request": {
         "method": "GET",
-        "header": [],
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
         "url": {
           "raw": "{{baseUrl}}/healthz",
           "host": [
@@ -125,13 +130,35 @@
           ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "const jsonData = pm.response.json();",
+              "pm.test(\"health payload shape\", function () {",
+              "  pm.expect(jsonData).to.have.property(\"status\", \"ok\");",
+              "});"
+            ]
+          }
+        }
+      ]
     },
     {
       "name": "Readiness Check",
       "request": {
         "method": "GET",
-        "header": [],
+        "header": [
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
         "url": {
           "raw": "{{baseUrl}}/readyz",
           "host": [
@@ -142,7 +169,24 @@
           ]
         }
       },
-      "response": []
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "const jsonData = pm.response.json();",
+              "pm.test(\"readiness payload shape\", function () {",
+              "  pm.expect(jsonData).to.have.property(\"status\", \"ready\");",
+              "});"
+            ]
+          }
+        }
+      ]
     }
   ]
 }

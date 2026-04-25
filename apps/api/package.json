@@ -18,6 +18,7 @@
     "@fastify/rate-limit": "latest",
     "@narrative-checker/contracts": "workspace:*",
     "@narrative-checker/llm-extractor": "workspace:*",
+    "dotenv": "latest",
     "fastify": "latest",
     "pino-pretty": "latest",
     "zod": "latest"
