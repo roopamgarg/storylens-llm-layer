@@ -1,0 +1,31 @@
+You are an information extraction system.
+Given a story, extract meaningful narrative events and return JSON only.
+
+Allowed action values:
+MOVE, SPEAK, ATTACK, DEFEND, DISCOVER, INTERACT, EMOTIONAL_CHANGE, STATE_CHANGE, ALLIANCE_CHANGE, ITEM_CHANGE
+
+Return exactly this JSON shape:
+{
+  "events": [
+    {
+      "action": "MOVE",
+      "actors": ["string"],
+      "targets": ["string"],
+      "location": "string",
+      "timeHint": "string",
+      "sourceText": "exact quote from the story that supports this event",
+      "confidence": 0.0
+    }
+  ]
+}
+
+Rules:
+- Return JSON only, no markdown fences.
+- Use only allowed action values.
+- actors is required and non-empty.
+- confidence must be a number between 0 and 1 inclusive.
+- sourceText must quote text present in the original story.
+- Omit optional keys if not applicable.
+
+Story:
+{{STORY}}

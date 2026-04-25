@@ -1,0 +1,148 @@
+{
+  "info": {
+    "_postman_id": "8f394a3f-7cf4-4f4a-b5da-1f9f9b3551f4",
+    "name": "Narrative Checker API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection for testing LLM event extraction API endpoints."
+  },
+  "item": [
+    {
+      "name": "Extract Events - Success",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"Aria found an old map in the attic. She traveled to the northern forest and met Ronan at dawn.\",\n  \"metadata\": {\n    \"storyId\": \"demo-story-1\"\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/events/extract",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "events",
+            "extract"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 200\", function () {",
+              "  pm.response.to.have.status(200);",
+              "});",
+              "const jsonData = pm.response.json();",
+              "pm.test(\"response has events array\", function () {",
+              "  pm.expect(jsonData).to.have.property(\"events\");",
+              "  pm.expect(jsonData.events).to.be.an(\"array\");",
+              "});",
+              "pm.test(\"response has requestId\", function () {",
+              "  pm.expect(jsonData).to.have.property(\"requestId\");",
+              "  pm.expect(jsonData.requestId).to.be.a(\"string\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Extract Events - Invalid Request",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-api-key",
+            "value": "{{apiKey}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"story\": \"\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/v1/events/extract",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "v1",
+            "events",
+            "extract"
+          ]
+        }
+      },
+      "response": [],
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"status is 400\", function () {",
+              "  pm.response.to.have.status(400);",
+              "});",
+              "const jsonData = pm.response.json();",
+              "pm.test(\"error envelope exists\", function () {",
+              "  pm.expect(jsonData).to.have.property(\"error\");",
+              "  pm.expect(jsonData).to.have.property(\"requestId\");",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/healthz",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "healthz"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Readiness Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/readyz",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "readyz"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

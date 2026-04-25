@@ -1,0 +1,30 @@
+{
+  "name": "@narrative-checker/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/server.ts",
+    "start": "node dist/server.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test test/app.test.ts",
+    "test:postman": "node ../../scripts/check-postman-routes.mjs postman/narrative-checker.postman_collection.json && newman run postman/narrative-checker.postman_collection.json -e postman/local.postman_environment.json --bail"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "latest",
+    "@narrative-checker/contracts": "workspace:*",
+    "@narrative-checker/llm-extractor": "workspace:*",
+    "fastify": "latest",
+    "pino-pretty": "latest",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "newman": "latest",
+    "tsx": "latest"
+  }
+}

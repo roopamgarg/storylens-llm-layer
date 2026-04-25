@@ -1,0 +1,24 @@
+{
+  "name": "@narrative-checker/llm-extractor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "files": ["dist", "src"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && mkdir -p dist/prompts && cp src/prompts/*.txt dist/prompts/",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "tsc -p tsconfig.json --noEmit",
+    "test": "tsx --test src/extractor.test.ts"
+  },
+  "dependencies": {
+    "@google/genai": "latest",
+    "@narrative-checker/contracts": "workspace:*",
+    "zod": "latest"
+  },
+  "devDependencies": {
+    "@types/node": "latest",
+    "tsx": "latest"
+  }
+}
